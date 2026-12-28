@@ -54,6 +54,27 @@ The system provides product management, customer management, order tracking, inv
 - Data Cleaning and Processing
 - Report Generation
 
+
+## 📸 Project Screenshots
+
+### 1. Home Page
+![Home Page](project_screenshots/home.png)
+
+### 2. Login Page
+![Login Page](project_screenshots/login.png)
+
+### 3. Products Page
+![Products Page](project_screenshots/products.png)
+
+### 4. Admin Dashboard
+![Admin Dashboard](project_screenshots/admin-dashboard.png)
+
+### 5. Sales Analytics Dashboard
+![Sales Analytics](project_screenshots/analytics.png)
+
+### 6. Reports Page
+![Reports Page](project_screenshots/reports.png)
+
 ## ⚙️ Installation and Setup
 
 1. Clone the repository:
