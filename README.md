@@ -67,7 +67,7 @@ The system provides product management, customer management, order tracking, inv
 ![Sales Analytics](project%20screenshot/Sales%20Analytics.png)
 
 ### Products Page
-![Products Page](project%20screenshot/Product.png)
+![Products Page](project%20screenshot/Product page.png)
 
 ## ⚙️ Installation and Setup
 
