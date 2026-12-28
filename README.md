@@ -57,16 +57,16 @@ The system provides product management, customer management, order tracking, inv
 ## 📸 Project Screenshots
 
 ### Home Page
-![Home Page](project_screenshots/home.png)
+![Home Page](project screenshot/Home Page.png)
 
 ### Admin Dashboard
-![Admin Dashboard](project_screenshots/admin-dashboard.png)
+![Admin Dashboard](project screenshot/Admin Dashboard.png)
 
 ### Sales Analytics
-![Sales Analytics](project_screenshots/analytics.png)
+![Sales Analytics](project screenshot/Sales Analytics.png)
 
 ### Products Page
-![Products Page](project_screenshots/products.png)
+![Products Page](project screenshot/Products.png)
 
 
 ## ⚙️ Installation and Setup
