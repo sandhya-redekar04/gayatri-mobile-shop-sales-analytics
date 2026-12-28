@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.local
+uploads/datasets/*
+!uploads/datasets/.gitkeep
+reports/*
+!reports/.gitkeep
+.idea/
+uploads/*
+!uploads/.gitkeep

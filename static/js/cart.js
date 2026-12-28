@@ -1,0 +1,2 @@
+// Quantity inputs are also validated on Flask; client hints improve usability.
+document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('input[type="number"]').forEach(input=>input.addEventListener('change',()=>{if(input.value!==''&&input.min&&Number(input.value)<Number(input.min))input.value=input.min}))});

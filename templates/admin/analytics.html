@@ -1,0 +1,166 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Sales Analytics</h1>
+
+<!-- Analytics Filters -->
+<form class="card p-3 mb-4" method="get">
+
+    <div class="row g-2">
+
+        <div class="col-md-2">
+            <label class="form-label">Source</label>
+            <select name="source" class="form-select">
+                <option value="orders"
+                    {% if source == 'orders' %}selected{% endif %}>
+                    Live Orders
+                </option>
+
+                <option value="dataset"
+                    {% if source == 'dataset' %}selected{% endif %}>
+                    Latest Dataset
+                </option>
+            </select>
+        </div>
+
+        {% for key, label in [
+            ('start', 'Start Date'),
+            ('end', 'End Date'),
+            ('category', 'Category'),
+            ('product', 'Product'),
+            ('city', 'City'),
+            ('payment', 'Payment Method'),
+            ('status', 'Status')
+        ] %}
+
+        <div class="col-md-2">
+            <label class="form-label">{{ label }}</label>
+
+            <input
+                class="form-control"
+                name="{{ key }}"
+                type="{{ 'date' if key in ['start', 'end'] else 'text' }}"
+                value="{{ request.args.get(key, '') }}">
+        </div>
+
+        {% endfor %}
+
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">
+                Apply Filters
+            </button>
+        </div>
+
+    </div>
+
+</form>
+
+<!-- Data Source Summary -->
+<p class="text-muted">
+
+    {{ data['count'] }} sales item rows ·
+
+    {% if source == 'orders' %}
+
+        Revenue includes non-cancelled orders;
+        profit counts delivered orders only.
+
+    {% else %}
+
+        Latest uploaded cleaned dataset.
+
+    {% endif %}
+
+</p>
+
+<!-- Analytics KPI Cards -->
+<div class="row g-3 mb-4">
+
+    {% for label, key in [
+        ('Revenue (₹)', 'revenue'),
+        ('Profit (₹)', 'profit'),
+        ('Orders', 'orders'),
+        ('Customers', 'customers'),
+        ('Quantity', 'quantity'),
+        ('Avg Order Value (₹)', 'aov'),
+        ('Margin (%)', 'margin')
+    ] %}
+
+    <div class="col-sm-6 col-lg-3">
+
+        <div class="kpi">
+
+            <span>{{ label }}</span>
+
+            <h2>{{ data['kpis'][key] }}</h2>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<!-- Analytics Charts -->
+<div class="row g-4">
+
+    {% for title, key, kind in [
+        ('Monthly Sales', 'monthly', 'line'),
+        ('Daily Sales', 'daily', 'line'),
+        ('Yearly Sales', 'yearly', 'bar'),
+        ('Category Sales', 'categories', 'doughnut'),
+        ('Top 10 Products', 'products', 'bar'),
+        ('Bottom Products', 'bottom_products', 'bar'),
+        ('City Sales', 'cities', 'bar'),
+        ('Payments', 'payments', 'doughnut'),
+        ('Order Status', 'statuses', 'doughnut'),
+        ('Category Profit', 'profits', 'bar'),
+        ('Top Customers', 'customers', 'bar')
+    ] %}
+
+    <div class="col-xl-6">
+
+        <div class="card p-3 h-100">
+
+            <h5>{{ title }}</h5>
+
+            <div class="chart-wrap">
+
+                <canvas
+                    data-chart="{{ kind }}"
+                    data-labels='{{ data[key]["labels"] | tojson }}'
+                    data-values='{{ data[key]["values"] | tojson }}'>
+                </canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<!-- Inventory Summary -->
+<div class="card p-3 mt-4">
+
+    <h4>Inventory</h4>
+
+    <p>
+        Stock value:
+        ₹{{ data['inventory']['stock_value'] }}
+
+        · Low stock:
+        {{ data['inventory']['low_stock'] }}
+
+        · Out of stock:
+        {{ data['inventory']['out_of_stock'] }}
+    </p>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,126 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Admin Dashboard</h1>
+
+<p class="text-muted">
+    Live business overview · Delivered orders count toward revenue and profit.
+</p>
+
+<!-- Dashboard KPI Cards -->
+<div class="row g-3 mb-4">
+
+    {% for label, k in [
+        ('Products', 'products'),
+        ('Categories', 'categories'),
+        ('Customers', 'customers'),
+        ('Orders', 'orders'),
+        ('Revenue (₹)', 'revenue'),
+        ('Profit (₹)', 'profit'),
+        ('Low Stock', 'low'),
+        ('Out of Stock', 'out'),
+        ('Today Orders', 'today')
+    ] %}
+
+    <div class="col-sm-6 col-lg-4 col-xxl-3">
+        <div class="kpi">
+            <span>{{ label }}</span>
+            <h2>{{ stats[k] }}</h2>
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% if stats.missing_cost_items > 0 %}
+<div class="alert alert-warning">
+    <strong>Profit needs checking:</strong>
+    {{ stats.missing_cost_items }} delivered order item(s)
+    have no purchase cost recorded.
+    Update the historical order costs before relying on
+    the profit total.
+</div>
+{% endif %}
+
+<!-- Analytics Charts -->
+<div class="row g-4 mb-4">
+
+    <div class="col-12 col-lg-6">
+        <div class="card p-3 h-100">
+            <h4>Monthly Sales</h4>
+            <div style="position: relative; height: 300px; width: 100%;">
+                <canvas
+                    data-chart="line"
+                    data-labels='{{ charts["monthly"]["labels"] | tojson }}'
+                    data-values='{{ charts["monthly"]["values"] | tojson }}'>
+                </canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+        <div class="card p-3 h-100">
+            <h4>Category Sales</h4>
+            <div style="position: relative; height: 300px; width: 100%;">
+                <canvas
+                    data-chart="bar"
+                    data-labels='{{ charts["categories"]["labels"] | tojson }}'
+                    data-values='{{ charts["categories"]["values"] | tojson }}'>
+                </canvas>
+            </div>
+        </div>
+    </div>
+
+</div>
+<!-- Recent Orders -->
+<h3>Recent Orders</h3>
+
+<div class="table-responsive">
+    <table class="table">
+
+        <thead>
+            <tr>
+                <th>Number</th>
+                <th>Customer</th>
+                <th>Status</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for o in orders %}
+
+            <tr>
+                <td>
+                    <a href="{{ url_for('admin.order_details', oid=o._id) }}">
+                        {{ o.order_number }}
+                    </a>
+                </td>
+
+                <td>{{ o.customer_name }}</td>
+
+                <td>{{ o.status }}</td>
+
+                <td>₹{{ o.total }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="4" class="text-center text-muted">
+                    No orders yet.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+</div>
+
+{% endblock %}
