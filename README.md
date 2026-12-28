@@ -54,19 +54,22 @@ The system provides product management, customer management, order tracking, inv
 - Data Cleaning and Processing
 - Report Generation
 
+
 ## 📸 Project Screenshots
 
 ### Home Page
-![Home Page](project screenshot/Home Page.png)
+![Home Page](project%20screenshot/Home%20Page.png)
 
 ### Admin Dashboard
-![Admin Dashboard](project screenshot/Admin Dashboard.png)
+![Admin Dashboard](project%20screenshot/Admin%20Dashboard.png)
 
 ### Sales Analytics
-![Sales Analytics](project screenshot/Sales Analytics.png)
+![Sales Analytics](project%20screenshot/Sales%20Analytics.png)
 
 ### Products Page
-![Products Page](project screenshot/Products.png)
+![Products Page](project%20screenshot/Products.png)
+
+## ⚙️ Installation and Setup
 
 
 ## ⚙️ Installation and Setup
